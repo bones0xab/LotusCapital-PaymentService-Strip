@@ -1,0 +1,128 @@
+POST http://localhost:8083/internal/payments/create-checkout-session
+Content-Type: application/json
+X-User-ID: 81dc4719-b0c2-4553-85f8-92950e1922f0
+Content-Length: 29
+User-Agent: IntelliJ HTTP Client/IntelliJ IDEA 2025.2.4
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "planId": "PRO_MONTHLY"
+}
+
+<> 2025-11-28T013720.200.json
+
+###
+
+POST http://localhost:8083/internal/payments/create-checkout-session
+Content-Type: application/json
+X-User-ID: 81dc4719-b0c2-4553-85f8-92950e1922f0
+Content-Length: 29
+User-Agent: IntelliJ HTTP Client/IntelliJ IDEA 2025.2.4
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "planId": "PRO_MONTHLY"
+}
+
+<> 2025-11-28T013003.200.json
+
+###
+
+POST http://localhost:8083/internal/payments/create-checkout-session
+Content-Type: application/json
+X-User-ID: 81dc4719-b0c2-4553-85f8-92950e1922f0
+Content-Length: 29
+User-Agent: IntelliJ HTTP Client/IntelliJ IDEA 2025.2.4
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "planId": "PRO_MONTHLY"
+}
+
+<> 2025-11-28T012808.200.json
+
+###
+
+POST http://localhost:8083/internal/payments/create-checkout-session
+Content-Type: application/json
+X-User-ID: 81dc4719-b0c2-4553-85f8-92950e1922f0
+Content-Length: 29
+User-Agent: IntelliJ HTTP Client/IntelliJ IDEA 2025.2.4
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "planId": "PRO_MONTHLY"
+}
+
+<> 2025-11-28T012325.500.json
+
+###
+
+POST http://localhost:8083/internal/payments/create-checkout-session
+Content-Type: application/json
+X-User-ID: 81dc4719-b0c2-4553-85f8-92950e1922f0
+Content-Length: 29
+User-Agent: IntelliJ HTTP Client/IntelliJ IDEA 2025.2.4
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "planId": "PRO_MONTHLY"
+}
+
+<> 2025-11-28T012238.500.json
+
+###
+
+POST http://localhost:8082/internal/payments/create-checkout-session
+Content-Type: application/json
+X-User-ID: 1a0345d0-b5c8-4220-ae7f-21344b155260
+Content-Length: 29
+User-Agent: IntelliJ HTTP Client/IntelliJ IDEA 2025.2.4
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "planId": "PRO_MONTHLY"
+}
+
+<> 2025-11-28T011825.500.json
+
+###
+
+POST http://localhost:8082/internal/payments/create-checkout-session
+Content-Type: application/json
+X-User-ID: 1a0345d0-b5c8-4220-ae7f-21344b155260
+Content-Length: 29
+User-Agent: IntelliJ HTTP Client/IntelliJ IDEA 2025.2.4
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "planId": "PRO_MONTHLY"
+}
+
+<> 2025-11-28T011328.500.json
+
+###
+
+POST http://localhost:8082/internal/payments/create-checkout-session
+Content-Type: application/json
+X-User-ID: 1a0345d0-b5c8-4220-ae7f-21344b155260
+Content-Length: 29
+User-Agent: IntelliJ HTTP Client/IntelliJ IDEA 2025.2.4
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "planId": "PRO_MONTHLY"
+}
+
+<> 2025-11-28T010219.500.json
+
+###
+

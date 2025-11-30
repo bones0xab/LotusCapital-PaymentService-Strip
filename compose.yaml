@@ -1,0 +1,60 @@
+version: '3.8'
+
+services:
+  # -----------------------------------------------------------------
+  # 🐰 RABBITMQ (Broker de Message)
+  # Port AMQP: 5672 (Spring) | UI: 15672 (Admin)
+  # -----------------------------------------------------------------
+  rabbitmq:
+    image: rabbitmq:3.12-management
+    container_name: lotus-rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: user
+      RABBITMQ_DEFAULT_PASS: password
+    networks:
+      - lotus-network
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # -----------------------------------------------------------------
+  # 🧭 CONSUL (Service Discovery)
+  # -----------------------------------------------------------------
+  consul:
+    image: hashicorp/consul:1.15
+    container_name: lotus-consul
+    ports:
+      - "8500:8500"
+    command: agent -server -bind=0.0.0.0 -client=0.0.0.0 -bootstrap-expect=1 -ui
+    networks:
+      - lotus-network
+
+  # -----------------------------------------------------------------
+  # 🐘 POSTGRESQL 16 (Aligné sur ta version)
+  # -----------------------------------------------------------------
+  postgres:
+    image: postgres:16-alpine
+    container_name: lotus-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: root
+      POSTGRES_DB: payment_db
+    ports:
+      - "5432:5432"
+    networks:
+      - lotus-network
+    volumes:
+      - postgres_data:/var/lib/postgresql/data # Persistance des données
+
+
+networks:
+  lotus-network:
+    driver: bridge
+
+volumes:
+  postgres_data:

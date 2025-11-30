@@ -1,0 +1,62 @@
+name: Lotus Capital CI - Payment Service
+
+on:
+  push:
+    branches: [  "develop" ]
+  pull_request:
+    branches: [  "develop" ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    services:
+      # 🐘 Service PostgreSQL pour les tests d'intégration
+      # Indispensable car Spring va essayer de se connecter au démarrage
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: lotus_user
+          POSTGRES_PASSWORD: lotus_password
+          POSTGRES_DB: lotus_payment_db
+        ports:
+          - 5432:5432
+        # Healthcheck pour attendre que la DB soit prête avant de lancer Java
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - name: 📥 Checkout du code
+        uses: actions/checkout@v4
+
+      - name: ☕ Setup JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: 'maven' # Cache les dépendances pour accélérer les builds futurs
+
+      - name: 🔐 Configuration des Secrets (Stripe)
+        # On injecte une fausse clé pour le build, ou la vraie via GitHub Secrets si nécessaire
+        run: |
+          echo "stripe.api.key=${{ secrets.STRIPE_API_KEY_TEST || 'sk_test_mock_key' }}" >> src/main/resources/application.properties
+
+      - name: 🧪 Lancer les Tests Unitaires & Build
+        env:
+          # Variables d'env pour que Spring se connecte au service Postgres ci-dessus
+          SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5432/lotus_payment_db
+          SPRING_DATASOURCE_USERNAME: lotus_user
+          SPRING_DATASOURCE_PASSWORD: lotus_password
+          # Désactive les tests RabbitMQ s'ils nécessitent un broker réel (mocking préféré)
+          SPRING_RABBITMQ_LISTENER_SIMPLE_AUTO_STARTUP: false
+        run: mvn clean verify
+
+      - name: 📊 Publier le rapport de tests (Optionnel)
+        if: always() # S'exécute même si les tests échouent
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: target/surefire-reports
